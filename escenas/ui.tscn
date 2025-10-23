@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://v3hns30jcgh"]
+
+[node name="CanvasLayer" type="CanvasLayer"]

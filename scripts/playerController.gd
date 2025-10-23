@@ -13,7 +13,14 @@ func validateInput():
 	velocity = moveDir * vel
 	
 func animatePlayer():
-	animTree["parameters/Walk/blend_position"] = moveDir
+	if velocity.length() == 0:
+		animTree["parameters/conditions/Idle"] = true
+		animTree["parameters/conditions/Walk"] = false
+	else: 
+		animTree["parameters/Walk/blend_position"] = moveDir
+		animTree["parameters/Idle/blend_position"] = moveDir
+		animTree["parameters/conditions/Idle"] = false
+		animTree["parameters/conditions/Walk"] = true
 
 func _physics_process(_delta):
 	validateInput()
